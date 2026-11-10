@@ -1,0 +1,21 @@
+Aletheia
+Copyright 2026 The Aletheia Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party corpora
+-------------------
+This repository does not include or redistribute third-party texts. Corpora
+acquired with packages/ingestion are covered by their own licences, not by the
+Apache License. Attribution requirements for each source are recorded in
+docs/corpus/SOURCE_REGISTRY.md and packages/ingestion/config/sources.json,
+including:
+
+- World English Bible Updated: public domain; "World English Bible" is a
+  trademark of eBible.org.
+- Open Scriptures Hebrew Bible: Westminster Leningrad Codex text in the public
+  domain; lemma and morphology annotations CC BY 4.0,
+  https://github.com/openscriptures/morphhb
+- SBL Greek New Testament: CC BY 4.0, edited by Michael W. Holmes; Society of
+  Biblical Literature and Logos Bible Software, https://www.sblgnt.com/
+- STEPBible Data: CC BY 4.0, STEP Bible, https://www.STEPBible.org

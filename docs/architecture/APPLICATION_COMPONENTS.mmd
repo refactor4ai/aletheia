@@ -1,0 +1,73 @@
+flowchart LR
+  subgraph UX[User-facing components]
+    DASH[Research dashboard<br/>Coverage, recent work and ingestion health]
+    TEXT[Scripture explorer<br/>Passages, editions, parallel texts and attribution]
+    GRAPH[Knowledge graph explorer<br/>Entities, typed relationships and provenance]
+    TIME[Timeline<br/>Events, date ranges and chronology comparisons]
+    MAP[Historical map<br/>Places, routes and identification uncertainty]
+    CLAIMS[Claims and evidence<br/>Support, challenge, assumptions and review]
+    LANG[Original-language workspace<br/>Tokens, lemmas, morphology and alignment]
+    ASSIST[Research assistant<br/>Cited synthesis, competing views and gaps]
+    SOURCES[Source administration<br/>Licences, versions, checksums and review queue]
+  end
+
+  subgraph APP[Application components]
+    API[FastAPI interface<br/>Validates requests and returns stable DTOs]
+    DOMAIN[Domain layer<br/>Canon, text, entity, claim and evidence rules]
+    QUERY[Query planner<br/>Selects lexical, semantic, graph, temporal and spatial retrieval]
+    RETRIEVE[Scoped retrieval adapters<br/>Read-only, parameterized and permission checked]
+    FUSION[Evidence packet builder<br/>Deduplicates while retaining provenance]
+    INGEST[Ingestion pipeline<br/>Acquires, parses, normalizes, validates and publishes]
+    REVIEW[Review workflow<br/>Human decisions for ambiguous or high-impact records]
+    INPUTSCAN[Direct request screen<br/>Block suspicious AI request]
+    SCAN[Retrieved chunk screen<br/>Local detector adapter; quarantine flags]
+    POLICY[Trust boundary and permissions<br/>Read-only allow-listed access; model has no tools or credentials]
+    RAILS[Optional NeMo Guardrails<br/>Programmable input/output policy rails]
+    GUARD[Output validator<br/>Pydantic schema, citation IDs and allowed-use status]
+    CI[Promptfoo red-team CI<br/>Direct and indirect injection regression cases]
+  end
+
+  subgraph DATA[Data and runtime components]
+    PG[(PostgreSQL<br/>Canonical records, provenance and workflow state)]
+    NEO[(Neo4j<br/>Typed relationship projection)]
+    QD[(Qdrant<br/>Approved semantic vectors)]
+    GIS[(PostGIS<br/>Coordinates and spatial uncertainty)]
+    RAW[(Raw archive<br/>Immutable source snapshots and manifests)]
+    LLM[Local model runtime<br/>Optional extraction assistance and answer drafting]
+  end
+
+  DASH --> API
+  TEXT --> API
+  GRAPH --> API
+  TIME --> API
+  MAP --> API
+  CLAIMS --> API
+  LANG --> API
+  ASSIST --> API
+  SOURCES --> API
+  API --> DOMAIN
+  API --> INPUTSCAN
+  INPUTSCAN --> QUERY
+  API --> INGEST
+  QUERY --> POLICY
+  POLICY --> RETRIEVE
+  RETRIEVE --> PG
+  RETRIEVE --> NEO
+  RETRIEVE --> QD
+  RETRIEVE --> GIS
+  RETRIEVE --> FUSION
+  FUSION --> SCAN
+  SCAN --> RAILS
+  RAILS --> LLM
+  LLM --> GUARD
+  INGEST --> RAW
+  INGEST --> PG
+  INGEST --> REVIEW
+  REVIEW --> PG
+  PG -. rebuildable projection .-> NEO
+  PG -. embedding permitted data only .-> QD
+  PG --> GIS
+  SCAN -->|Flag or scanner error| REVIEW
+  INPUTSCAN -->|Flag or scanner error| API
+  CI -. tests security boundary .-> API
+  GUARD --> API

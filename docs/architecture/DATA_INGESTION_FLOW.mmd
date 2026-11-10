@@ -1,0 +1,31 @@
+flowchart TD
+  REG[Source registry] --> GATE{Rights and permitted-use gate}
+  GATE -->|Approved for intended use| ACQ[Acquire or import source]
+  GATE -->|Not approved / unclear| HOLD[Hold source; record restriction or review need]
+  ACQ --> RAW[Immutable raw archive]
+  RAW --> META[Record source version, retrieval time, checksum and file inventory]
+  META --> DETECT[Detect format and source-specific adapter]
+  DETECT --> PARSE[Parse USFM, OSIS, XML, TSV or other approved format]
+  PARSE --> TAG[Attach provenance and untrusted-content labels]
+  TAG --> SCAN[Local injection screening on extracted text]
+  SCAN -->|Flagged or scanner unavailable| QUARANTINE[Keep raw source; quarantine chunk from AI context; queue review]
+  SCAN -->|No flag; remains untrusted| NORM[Normalize canon, edition, references and Unicode]
+  QUARANTINE --> PRESERVE[Preserve for non-AI research and human inspection]
+  NORM --> STAGE[Stage canonical text, tokens and source-local locators]
+  STAGE --> ENRICH[Extract candidate entities, events, concepts and relations in no-tool sandbox]
+  ENRICH --> ATTACH[Attach exact source spans, citations and pipeline/model versions]
+  ATTACH --> QA[Validate coverage, duplicates, encoding, references and provenance]
+  QA --> PASS{Quality checks pass?}
+  PASS -->|No| REPAIR[Quarantine records; emit actionable error report]
+  REPAIR --> DETECT
+  PASS -->|Yes| REVIEW{Human review required?}
+  REVIEW -->|Yes| QUEUE[Review queue for ambiguous or high-impact assertions]
+  REVIEW -->|No| APPROVE[Approve release]
+  QUEUE --> APPROVE
+  APPROVE --> PG[(PostgreSQL canonical records and audit trail)]
+  PG --> PROJ[Build versioned projections]
+  PROJ --> NEO[(Neo4j graph projection)]
+  PROJ --> QD[(Qdrant vectors, only where embedding use is permitted)]
+  PROJ --> GIS[(PostGIS spatial projection)]
+  PROJ --> REL[Versioned dataset release and coverage report]
+  PG -. projection rebuild source .-> PROJ

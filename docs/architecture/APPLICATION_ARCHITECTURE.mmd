@@ -1,0 +1,86 @@
+flowchart TB
+  RESEARCHER[Researcher] --> WEB
+
+  subgraph CLIENT[Research experience]
+    WEB[React + TypeScript web application]
+    WORKSPACES[Scripture · Graph · Timeline · Map · Claims · Research]
+    WEB --> WORKSPACES
+  end
+
+  WEB --> API
+
+  subgraph APP[FastAPI modular monolith]
+    API[Application API and request validation]
+    IDENTITY[Local identity and workspace access]
+    DOMAIN[Domain modules: canon · texts · entities · claims · evidence · sources]
+    QUERY[Query planner and retrieval orchestration]
+    INGEST[Ingestion and review workflow]
+    INPUTSCAN[Direct request screening<br/>Local scanner adapter]
+    SCANNER[Per-chunk evidence screening<br/>JailGuard adapter candidate; local and replaceable]
+    ASSEMBLY[Typed prompt/evidence assembly<br/>Keep policy, user request and evidence separate]
+    RAILS[Optional NeMo Guardrails rails<br/>Self-hosted policy orchestration]
+    VALIDATOR[Output validation<br/>Pydantic schema, citations, rights and uncertainty]
+    ACCESS[Application-enforced permissions<br/>Read-only allow-listed retrieval; no model credentials/tools]
+    API --> IDENTITY
+    API --> DOMAIN
+    API --> INPUTSCAN
+    API --> INGEST
+    INPUTSCAN -->|Accepted request| QUERY
+    QUERY --> ACCESS
+    ASSEMBLY --> RAILS
+    RAILS --> MODEL
+    MODEL --> VALIDATOR
+    INGEST --> DOMAIN
+  end
+
+  subgraph RETRIEVAL[Local retrieval services]
+    LEX[Lexical and reference search]
+    GRAPH[Graph traversal]
+    VECTOR[Semantic retrieval]
+    SPATIAL[Spatial queries]
+    TEMPORAL[Temporal queries]
+    FUSION[Evidence packet assembly]
+    LEX --> FUSION
+    GRAPH --> FUSION
+    VECTOR --> FUSION
+    SPATIAL --> FUSION
+    TEMPORAL --> FUSION
+  end
+
+  ACCESS --> LEX
+  ACCESS --> GRAPH
+  ACCESS --> VECTOR
+  ACCESS --> SPATIAL
+  ACCESS --> TEMPORAL
+  FUSION --> SCANNER
+  SCANNER -->|No flag; still untrusted| ASSEMBLY
+  ASSEMBLY --> MODEL[Optional local LLM runtime<br/>No direct tools or credentials]
+  VALIDATOR --> API
+  INPUTSCAN -->|Flag or error: block AI request| BLOCK[Reject synthesis; retain safe search]
+  SCANNER -->|Flag or error: quarantine chunk from AI context| QUARANTINE[Quarantine and review]
+
+  subgraph DATA[Local data layer]
+    PG[(PostgreSQL + PostGIS<br/>System of record and spatial data)]
+    NEO[(Neo4j<br/>Rebuildable graph projection)]
+    QD[(Qdrant<br/>Rebuildable vector projection)]
+    RAW[(Immutable source archive<br/>checksums and manifests)]
+  end
+
+  DOMAIN --> PG
+  INGEST --> RAW
+  INGEST --> PG
+  GRAPH --> NEO
+  VECTOR --> QD
+  SPATIAL --> PG
+  INGEST -. approved publication .-> NEO
+  INGEST -. permitted embeddings .-> QD
+
+  subgraph OPS[Local operations]
+    COMPOSE[Docker Compose]
+    AUDIT[Structured logs · ingestion audit · backups]
+  end
+  COMPOSE -. runs .-> APP
+  COMPOSE -. runs .-> RETRIEVAL
+  COMPOSE -. runs .-> DATA
+  INGEST --> AUDIT
+  CI[Promptfoo red-team regression suite] -. release gate .-> API

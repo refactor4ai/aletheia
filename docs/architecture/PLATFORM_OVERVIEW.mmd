@@ -1,0 +1,32 @@
+flowchart TB
+  U[Researcher] --> WEB[React + TypeScript research workspaces]
+  WEB --> API[FastAPI modular monolith]
+  API --> INPUTSCAN[Direct request screening]
+  INPUTSCAN -->|Accepted| QP[Query planner]
+  API --> INGEST[Rights-aware ingestion and review]
+  QP --> LEX[Lexical and reference search]
+  QP --> VEC[Qdrant semantic retrieval]
+  QP --> GRAPH[Neo4j graph traversal]
+  QP --> GEO[PostGIS spatial queries]
+  QP --> TIME[Temporal queries]
+  QP --> ACCESS[App-enforced read-only, allow-listed access]
+  ACCESS --> SCAN[Local untrusted-content scanner]
+  SCAN -->|Flagged or scan error| QUARANTINE[Quarantine from AI context; review]
+  SCAN -->|Screened; still untrusted| ASSEMBLE[Typed evidence packet and separated prompt fields]
+  ASSEMBLE --> RAILS[Optional NeMo Guardrails]
+  LEX --> FUSE[Evidence packet assembly]
+  VEC --> FUSE
+  GRAPH --> FUSE
+  GEO --> FUSE
+  TIME --> FUSE
+  FUSE --> SCAN
+  RAILS --> LLM[Optional local LLM; no tools or credentials]
+  LLM --> VALIDATE[Pydantic schema, citation, rights and uncertainty validation]
+  VALIDATE --> API
+  INGEST --> PG[(PostgreSQL system of record)]
+  INGEST --> GRAPH
+  INGEST --> VEC
+  INGEST --> GEO
+  PG --> API
+  CI[Promptfoo local red-team CI] -. release gate .-> API
+  INPUTSCAN -->|Flag or scan error| BLOCK[Block AI request]

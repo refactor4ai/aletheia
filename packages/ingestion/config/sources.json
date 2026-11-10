@@ -1,0 +1,61 @@
+{
+  "reviewed_on": "2026-11-09",
+  "sources": [
+    {
+      "id": "webu",
+      "name": "World English Bible Updated",
+      "kind": "translation",
+      "language": "en",
+      "landing_page": "https://ebible.org/details.php?id=engwebu",
+      "download_url": "https://eBible.org/Scriptures/engwebu_usfm.zip",
+      "format": "USFM ZIP",
+      "license": "Public domain",
+      "attribution": "Recommended attribution: World English Bible, eBible.org.",
+      "scope": "66-book Protestant canon",
+      "acquire_method": "http_zip",
+      "notes": "World English Bible is an eBible.org trademark. Do not retain the WEB name if altering the text."
+    },
+    {
+      "id": "oshb",
+      "name": "Open Scriptures Hebrew Bible",
+      "kind": "original_language_text_and_annotations",
+      "language": "hbo",
+      "landing_page": "https://hb.openscriptures.org/",
+      "repository": "https://github.com/openscriptures/morphhb.git",
+      "format": "OSIS XML",
+      "license": "Public domain base text; CC BY 4.0 lemmas and morphology",
+      "attribution": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb",
+      "scope": "Hebrew Old Testament",
+      "acquire_method": "git_clone",
+      "notes": "Keep base text and annotation rights distinct."
+    },
+    {
+      "id": "sblgnt",
+      "name": "SBL Greek New Testament",
+      "kind": "critical_edition",
+      "language": "grc",
+      "landing_page": "https://www.sblgnt.com/download/",
+      "repository": "https://github.com/LogosBible/SBLGNT.git",
+      "format": "XML and text",
+      "license": "CC BY 4.0",
+      "attribution": "SBL Greek New Testament, edited by Michael W. Holmes; Society of Biblical Literature and Logos Bible Software; https://www.sblgnt.com/",
+      "scope": "Greek New Testament",
+      "acquire_method": "git_clone",
+      "notes": "Critical edition, not an individual manuscript witness."
+    },
+    {
+      "id": "stepbible",
+      "name": "STEPBible Data",
+      "kind": "linguistic_enrichment",
+      "language": "multiple",
+      "landing_page": "https://github.com/STEPBible/STEPBible-Data",
+      "repository": "https://github.com/STEPBible/STEPBible-Data.git",
+      "format": "UTF-8 TSV, OSIS/SWORD, lexicons and morphology resources",
+      "license": "CC BY 4.0 per repository README; inspect dataset-level terms",
+      "attribution": "Credit STEP Bible and link to https://www.STEPBible.org",
+      "scope": "Hebrew/Greek linguistic and research datasets",
+      "acquire_method": "git_clone",
+      "notes": "Do not treat references to ESV-tagged material as permission to redistribute ESV text."
+    }
+  ]
+}
