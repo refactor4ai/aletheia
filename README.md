@@ -85,3 +85,7 @@ Start with [docs/README.md](docs/README.md). Contributors and coding agents shou
 Aletheia's code and documentation are licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions.
 
 **Source texts are not covered by this licence.** This repository does not redistribute Bible texts or other corpora. The acquisition scripts fetch them from upstream maintainers, and each source keeps its own licence and attribution requirements (see [docs/corpus/SOURCE_REGISTRY.md](docs/corpus/SOURCE_REGISTRY.md)).
+
+## Author
+
+Built by [Refactor4AI](https://github.com/refactor4ai). Read the [blog](https://refactor4ai.blogspot.com) or [more about me](https://refactor4ai.blogspot.com/p/about.html).
